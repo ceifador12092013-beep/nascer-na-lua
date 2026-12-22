@@ -1,4 +1,6 @@
-steps:
+agents:
+  queue: linux-small
+  steps:
   - label: "🎬 Render trecho %n"
     key: render
     parallelism: 8
