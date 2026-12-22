@@ -1,8 +1,8 @@
-agents:
-  queue: linux-small
-  steps:
-  - label: "🎬 Render trecho %n"
+steps:
+  - label: "Render trecho %n"
     key: render
+    agents:
+      queue: "linux-small"
     parallelism: 8
     timeout_in_minutes: 120
     artifact_paths:
@@ -25,7 +25,9 @@ agents:
       ./blender-4.2.9-linux-x64/blender -b nascer-na-lua.blend --python render_range.py -- $$START $$END
       ls frames | wc -l
   - wait
-  - label: "🎞️ Montar vídeo com narração"
+  - label: "Montar video com narracao"
+    agents:
+      queue: "linux-small"
     timeout_in_minutes: 30
     artifact_paths:
       - "nascer-na-lua-480p.mp4"
