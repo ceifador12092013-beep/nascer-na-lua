@@ -1,0 +1,35 @@
+steps:
+  - label: "🎬 Render trecho %n"
+    key: render
+    parallelism: 8
+    timeout_in_minutes: 120
+    artifact_paths:
+      - "frames/*.png"
+    command: |
+      set -e
+      if [ ! -x blender-4.2.9-linux-x64/blender ]; then
+        curl -fsSL -o blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
+        tar -xf blender.tar.xz
+      fi
+      TOTAL=909
+      JOBS=$$BUILDKITE_PARALLEL_JOB_COUNT
+      IDX=$$BUILDKITE_PARALLEL_JOB
+      PER=$$(( (TOTAL + JOBS - 1) / JOBS ))
+      START=$$(( IDX * PER + 1 ))
+      END=$$(( START + PER - 1 ))
+      if [ $$END -gt $$TOTAL ]; then END=$$TOTAL; fi
+      echo "Trecho $$START-$$END (job $$IDX de $$JOBS)"
+      ./blender-4.2.9-linux-x64/blender -b nascer-na-lua.blend --python render_range.py -- $$START $$END
+      ls frames | wc -l
+  - wait
+  - label: "🎞️ Montar vídeo com narração"
+    timeout_in_minutes: 30
+    artifact_paths:
+      - "nascer-na-lua-480p.mp4"
+    command: |
+      set -e
+      buildkite-agent artifact download "frames/*.png" .
+      ls frames | wc -l
+      command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core)
+      python3 montar_video.py
+      ls -lh nascer-na-lua-480p.mp4
