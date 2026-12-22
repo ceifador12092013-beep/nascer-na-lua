@@ -7,6 +7,7 @@ steps:
       - "frames/*.png"
     command: |
       set -e
+      curl -fsSL -o nascer-na-lua.blend https://github.com/ceifador12092013-beep/nascer-na-lua/releases/download/v1/nascer-na-lua.blend
       if [ ! -x blender-4.2.9-linux-x64/blender ]; then
         curl -fsSL -o blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
         tar -xf blender.tar.xz
