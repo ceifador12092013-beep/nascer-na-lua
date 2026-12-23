@@ -14,6 +14,7 @@ steps:
         curl -fsSL -o blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
         tar -xf blender.tar.xz
       fi
+      curl -fsSL -o nascer-na-lua.blend https://github.com/ceifador12092013-beep/nascer-na-lua/releases/download/v2/nascer-na-lua.blend
       TOTAL=749
       JOBS=$$BUILDKITE_PARALLEL_JOB_COUNT
       IDX=$$BUILDKITE_PARALLEL_JOB
