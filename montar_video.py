@@ -4,8 +4,8 @@ pequenas (2-4 palavras, ~87% da altura) sincronizadas pelos tempos reais
 das frases medidos no MP3 (silencedetect). Denoise temporal leve."""
 import os, subprocess, sys
 
-BASE = os.getcwd()
-OUT = os.path.join(os.getcwd(), "nascer-na-lua-480p.mp4")
+BASE = os.path.expanduser("~/workspace/ps1-lowpoly/nascer-na-lua")
+OUT = os.path.expanduser("~/workspace/your_files/nascer-na-lua-480p.mp4")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 # (inicio, fim, texto) - tempos reais medidos no voz.mp3

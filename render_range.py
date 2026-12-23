@@ -3,7 +3,7 @@
 import bpy, os, sys
 argv = sys.argv[sys.argv.index('--') + 1:]
 start, end = int(argv[0]), int(argv[1])
-BASE = os.getcwd()
+BASE = os.path.expanduser("~/workspace/ps1-lowpoly/nascer-na-lua")
 sc = bpy.context.scene
 keep = {'RigPsxMan', 'PsxMan', 'RigCientista', 'Sun', 'Fill', 'Cam', 'JitterRef'}
 groups = {}
@@ -14,7 +14,7 @@ for o in sc.objects:
     groups.setdefault(gx, []).append(o)
 
 def set_for(f):
-    # v11: gancho canhao 140, pulos Lua 160, raio X 60, Terra 80,
+    # v8/v9: gancho canhao 140, pulos Lua 160, raio X 60, Terra 80,
     # cadeira 100, laboratorio 120 (tempos exibidos do voz-v8)
     t = (f - 1) / 24
     for lim, gx in [(3.47, 140), (8.17, 160), (16.75, 60), (23.65, 80),
@@ -29,7 +29,8 @@ for o in sc.objects:
         if any(fc.data_path == 'hide_render' for fc in o.animation_data.action.fcurves):
             ANIM_HIDE.add(o.name)
 sc.cycles.samples = 3
-sc.render.threads_mode = 'AUTO'
+sc.render.threads_mode = 'FIXED'
+sc.render.threads = 1
 os.makedirs(BASE + '/frames', exist_ok=True)
 for f in range(start, end + 1):
     path = f'{BASE}/frames/frame_{f:04d}.png'
