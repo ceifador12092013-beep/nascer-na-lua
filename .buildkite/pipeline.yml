@@ -22,6 +22,8 @@ steps:
       END=$$(( START + PER - 1 ))
       if [ $$END -gt $$TOTAL ]; then END=$$TOTAL; fi
       curl -fsSL -o nascer-na-lua.blend https://github.com/ceifador12092013-beep/nascer-na-lua/releases/download/v3/nascer-na-lua.blend
+      mkdir -p frames "$$HOME/workspace/ps1-lowpoly/nascer-na-lua"
+      ln -sfn "$$PWD/frames" "$$HOME/workspace/ps1-lowpoly/nascer-na-lua/frames"
       echo "Trecho $$START-$$END (job $$IDX de $$JOBS)"
       ./blender-4.2.9-linux-x64/blender -b nascer-na-lua.blend --python render_range.py -- $$START $$END
       ls frames | wc -l
@@ -36,6 +38,10 @@ steps:
       set -e
       buildkite-agent artifact download "frames/*.png" .
       ls frames | wc -l
-      command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core)
+      if ! command -v ffmpeg >/dev/null || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core; fi
+      mkdir -p "$$HOME/workspace/ps1-lowpoly/nascer-na-lua" "$$HOME/workspace/your_files"
+      ln -sfn "$$PWD/frames" "$$HOME/workspace/ps1-lowpoly/nascer-na-lua/frames"
+      ln -sfn "$$PWD/entrada" "$$HOME/workspace/ps1-lowpoly/nascer-na-lua/entrada"
       python3 montar_video.py
+      cp "$$HOME/workspace/your_files/nascer-na-lua-480p.mp4" .
       ls -lh nascer-na-lua-480p.mp4
