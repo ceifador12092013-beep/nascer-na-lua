@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Monta MP4 PT: frames PNG limpos (quadro inteiro 480x854, sem faixa
+"""Monta MP4 EN: frames PNG limpos (quadro inteiro 480x854, sem faixa
 desfocada) + narracao final + legendas amarelas pequenas (2-4 palavras,
 ~86,5% da altura) sincronizadas por frase. Sem glitch."""
 import os, subprocess, sys
 BASE = os.path.expanduser("~/workspace/ps1-lowpoly/nascer-na-lua")
-OUT = os.path.expanduser("~/workspace/your_files/nascer-na-lua-pt-final-480p.mp4")
+OUT = os.path.expanduser("~/workspace/your_files/nascer-na-lua-en-final-480p.mp4")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-PHRASES = [(0.0, 1.74, 'E se você nascesse na Lua?'), (1.74, 3.95, 'Bem, primeiro você teria que estar lá'), (3.95, 10.59, 'E olha que doideira, você ia poder pular dois metros a mais e cair como se nada tivesse acontecido'), (10.59, 21.66, 'Só que o corpo acostuma com aquilo, e aí seus ossos iam ficar fraquinhos, seus músculos bem pequenos e seu coração trabalhando no modo preguiça, porque ele nunca precisou fazer força de verdade'), (21.66, 27.99, 'Aí, com dezoito anos, você vem pra Terra todo confiante, dá um passo e desaba, com o corpo pesando seis vezes mais do que você estava acostumado'), (27.99, 31.62, 'Ficar de pé, pra você, ia ser tipo levantar o mundo inteiro nas costas'), (33.1, 35.8, 'Hum... ele está indo bem')]
+PHRASES = [(0.1, 1.69, 'What if you were born on the Moon?'), (2.31, 3.94, "Well, first you'd have to be there"), (4.56, 8.33, 'And check this out, you could jump two meters higher and land like nothing happened'), (8.95, 11.82, "Up there gravity is super weak, so you'd grow up light"), (12.44, 21.04, 'But your body gets used to it, and then your bones would get really weak, your muscles super small, and your heart working in lazy mode, because it never had to push hard for real'), (21.66, 28.59, 'Then, at eighteen, you come to Earth all confident, take one step and collapse, with your body weighing six times more than you were used to'), (29.21, 32.85, 'Standing up, for you, would be like lifting the whole world on your back'), (33.47, 35.86, "Hmm... he's doing well")]
 def chunks(text, n=3):
     words = text.split(); out, i = [], 0
     while i < len(words):
