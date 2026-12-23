@@ -335,3 +335,42 @@ Por isso o zip do projeto NÃO inclui os arquivos da biblioteca; o
 - Backup build_lua_v14.py.bak. Pipeline TOTAL=861 apontando pro
   asset da Release v6 do blend v15. Nada postado; render so
   Buildkite apos aprovacao do mosaico v15.
+
+## v16 (2026-12-23, mosaico p/ aprovacao, sem renderizar)
+- Camera do gancho DE TRAS e EMBAIXO do canhao (Daniel): vista de
+  tras do canhao com vila/montanha ao fundo, tiro procedural continuo
+  e camera acompanhando atras dele no voo/queda ate espatifar na Lua
+  com poeira; arco continuo pro sorriso/levantada. 4 rodadas de
+  enquadramento (personagem sumia atras do cano / vila fora).
+- Alienigenas com o modelo rigado enviado por Daniel
+  (Modelo_do_alien_gena_rigado___0_swik.glb, reskin do psx man, rig
+  mixamorig; tails dos ossos com comprimento absurdo no GLB, rest_len
+  calculado das juntas): um atras andando (4,05-5,66s), outro do lado
+  ajudando ele a levantar bem rapidinho apos espatifar (entra andando,
+  mao nas costas, ele cai -> de pe ate 5,66s), depois pulos seguem.
+- Resto aprovado mantido (pulos, raio X flutuando fundo roxo, dedos,
+  foguete, sem glitch, cientista, voz-v14 1x). Backup
+  build_lua_v15.py.bak. Pipeline TOTAL=861 apontando pro asset da
+  Release v7 do blend v16. Nada postado; render so Buildkite apos
+  aprovacao do mosaico v16.
+
+## v17 (2026-12-23, correcao do Daniel apos o mosaico v16; render autorizado)
+- Camera do canhao/gancho DE VOLTA ao jeito da v15 (nao atras/embaixo):
+  encolhido, tiro procedural, voo, espatifada e levantada com os
+  enquadramentos/poses da v15.
+- Alienígenas NAO ajudam mais ele a levantar e nao aparecem no gancho.
+  Os dois (modelo rigado do Daniel) entram no trecho dos pulos
+  (5,66-12,89s) PULANDO que nem Mario, que nem ele: mesma pose,
+  trajetoria, timing e poeira de impulso/pouso do protagonista,
+  um de cada lado atras (escala 0,90), contato legivel.
+- Resto aprovado mantido (narracao voz-v14 1x, raio X flutuando no
+  fundo roxo sem plano, dedos sincronizados, foguete
+  buraco/interior/porta/desaba, sem glitch, cientista). Backup
+  build_lua_v16.py.bak. Conferido em frames 0,25/0,55/1,60/5,20/5,50s
+  (gancho v15, sem alienigena) e 5,88/6,36/7,29/8,17/9,98/11,79s
+  (pulos sincronizados com poeira), mais frames 13/154 do blend
+  empacotado pelo caminho de visibilidade do render.
+- Pacote Buildkite: blend v17 (~91 MB, 861 frames, 480x854, 0
+  texturas externas), entrada/voz-v14.mp3, pipeline TOTAL=861
+  apontando pro asset da Release v8. Daniel mandou corrigir e
+  renderizar; nada postado.
