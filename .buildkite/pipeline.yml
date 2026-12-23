@@ -1,21 +1,20 @@
 steps:
-  - label: "Render trecho %n"
+  - label: "🎬 Render trecho %n"
     key: render
+    parallelism: 8
     agents:
       queue: "linux-small"
-    parallelism: 8
     timeout_in_minutes: 120
     artifact_paths:
       - "frames/*.png"
     command: |
       set -e
-      sudo apt-get update -qq && sudo apt-get install -y -qq libx11-6 libxi6 libxkbcommon0 libegl1 libgl1 libsm6 libxext6 libxfixes3 libxrender1 libxrandr2 libxcursor1 libxinerama1 libxxf86vm1
-      curl -fsSL -o nascer-na-lua.blend https://github.com/ceifador12092013-beep/nascer-na-lua/releases/download/v1/nascer-na-lua.blend
+      (sudo apt-get update -qq && sudo apt-get install -y -qq libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1) || true
       if [ ! -x blender-4.2.9-linux-x64/blender ]; then
         curl -fsSL -o blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
         tar -xf blender.tar.xz
       fi
-      TOTAL=909
+      TOTAL=749
       JOBS=$$BUILDKITE_PARALLEL_JOB_COUNT
       IDX=$$BUILDKITE_PARALLEL_JOB
       PER=$$(( (TOTAL + JOBS - 1) / JOBS ))
@@ -26,10 +25,10 @@ steps:
       ./blender-4.2.9-linux-x64/blender -b nascer-na-lua.blend --python render_range.py -- $$START $$END
       ls frames | wc -l
   - wait
-  - label: "Montar video com narracao"
+  - label: "🎞️ Montar vídeo com narração"
+    timeout_in_minutes: 30
     agents:
       queue: "linux-small"
-    timeout_in_minutes: 30
     artifact_paths:
       - "nascer-na-lua-480p.mp4"
     command: |
