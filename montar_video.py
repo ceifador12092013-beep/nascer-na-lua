@@ -53,7 +53,7 @@ for start, end, text in PHRASES:
 cmd = [
     "ffmpeg", "-y",
     "-framerate", "24", "-i", f"{BASE}/frames/frame_%04d.png",
-    "-i", f"{BASE}/entrada/voz-v13.mp3",
+    "-i", f"{BASE}/entrada/voz-v14.mp3",
     "-vf", ",".join(filters),
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", "-preset", "medium",
     "-r", "24",

@@ -296,3 +296,42 @@ Por isso o zip do projeto NÃO inclui os arquivos da biblioteca; o
   v13 (antes v3/v12), com symlinks pros caminhos fixos dos scripts
   (frames/entrada/saida) como no build que passou. Pacote pronto
   pra renderizar no Buildkite; nada postado.
+
+## v14 (2026-12-23, mosaico p/ aprovacao, sem renderizar)
+- Narracao: emenda TTS->voz do Daniel na parte do esqueleto suavizada.
+  Medido: TTS ~4,8 LU mais alto e bem mais brilhante (centroide ~515 Hz)
+  que a voz dele (~345 Hz). Novo `entrada/voz-v14.mp3` (35,85s, mesma
+  duracao/ordem, 1x, sem picotar): EQ de encontro nos dois lados (TTS
+  escurecido, voz dele com presenca leve), volumes casados (-19,3 LUFS
+  dos dois lados) e crossfade de 0,3s na pausa da emenda (12,45-12,75s).
+  Limite: continua sendo TTS em voz parecida na abertura/pulo; o timbre
+  aproxima, nao vira a voz dele.
+- Gancho PROCEDURAL sem teletransporte: a trajetoria nasce dentro do
+  canhao (mesma origem/escala/pose do encolhido aprovado), sai pela boca
+  na diagonal com flash de fogo, fumaca e rastro atras dele,
+  desacelerando no ar; pose encolhida vira esperneio aos poucos, escala
+  e camera acompanham sem salto, e a queda termina em espatifada
+  continua. Reacao natural antes do tiro: olha em volta, percebe,
+  engole seco, treme e encolhe (chocado -> assustado).
+- Raio X: fora o plano cartesiano/cubo azul; atras do esqueleto vai o
+  fundo roxo de shader girando da cena da cadeira (mesmo material/domo),
+  chao roxo escuro.
+- Resto aprovado mantido (canhao sem atravessar, pulos camera/poeira,
+  dedos sincronizados, foguete buraco/interior/porta/desaba, sem
+  glitch, cientista). Backups build_lua_v13.py.bak e
+  montar_video_v13semglitch.py.bak. Pipeline TOTAL=861 apontando pro
+  asset da Release v5 do blend v14. Nada postado; render so Buildkite
+  apos aprovacao do mosaico v14.
+
+## v15 (2026-12-23, mosaico p/ aprovacao, sem renderizar)
+- Raio X: fora o plano/chao roxo embaixo dele (Daniel) - mantido so o
+  fundo roxo de shader girando (FundoRoxoRaioX) atras/embaixo, ele
+  fica FLUTUANDO mesmo, sem nada pra pisar. Conferido em frames
+  13,60/16,50/19,50/20,80s: fundo roxo continuo embaixo dos pes.
+- Pulos na Lua mantidos (camera acompanhando + poeira, frames
+  6,90/9,10/11,50s no mosaico v15) e todo o resto aprovado da v14
+  (gancho procedural, narracao voz-v14, dedos sincronizados,
+  foguete buraco/interior/porta/desaba, sem glitch, cientista).
+- Backup build_lua_v14.py.bak. Pipeline TOTAL=861 apontando pro
+  asset da Release v6 do blend v15. Nada postado; render so
+  Buildkite apos aprovacao do mosaico v15.
