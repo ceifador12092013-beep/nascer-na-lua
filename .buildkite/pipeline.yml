@@ -33,7 +33,7 @@ steps:
     agents:
       queue: "linux-small"
     artifact_paths:
-      - "nascer-na-lua-480p.mp4"
+      - "nascer-na-lua-pt-final-480p.mp4"
     command: |
       set -e
       buildkite-agent artifact download "frames/*.png" .
@@ -43,5 +43,5 @@ steps:
       ln -sfn "$$PWD/frames" "$$HOME/workspace/ps1-lowpoly/nascer-na-lua/frames"
       ln -sfn "$$PWD/entrada" "$$HOME/workspace/ps1-lowpoly/nascer-na-lua/entrada"
       python3 montar_video.py
-      cp "$$HOME/workspace/your_files/nascer-na-lua-480p.mp4" nascer-na-lua-480p.mp4
-      ls -lh nascer-na-lua-480p.mp4
+      cp "$$HOME/workspace/your_files/nascer-na-lua-pt-final-480p.mp4" nascer-na-lua-pt-final-480p.mp4
+      ls -lh nascer-na-lua-pt-final-480p.mp4
