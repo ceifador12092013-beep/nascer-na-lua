@@ -1,0 +1,26 @@
+name: descompactar
+on:
+  workflow_dispatch:
+    inputs:
+      mensagem:
+        description: mensagem do commit
+        required: true
+        default: v18 arquivos pequenos
+permissions:
+  contents: write
+jobs:
+  descompactar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair zip e commitar
+        run: |
+          set -e
+          ls -la
+          for z in nascer-na-lua-buildkite-*-v18-pequenos.zip; do echo "== $z"; unzip -l "$z"; unzip -o "$z"; rm "$z"; done
+          git config user.name "ceifador12092013-beep"
+          git config user.email "ceifador12092013-beep@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "${{ inputs.mensagem }}"
+          git push
