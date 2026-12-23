@@ -1,5 +1,6 @@
-# Nascer na Lua EN final (2026-12-23)
-
-Refacao pedida por Daniel: quadro inteiro limpo 480x854, sem faixa desfocada, legendas EN queimadas sincronizadas, narracao final (voz-en-final.mp3). Blend v17 identico ao da Release v8 (reaproveitar asset, sem nova release). Pipeline TOTAL=861, artefato nascer-na-lua-en-final-480p.mp4.
-
-Disparo: subir arquivos pequenos deste pacote (montar_video.py, render_range.py, .buildkite/pipeline.yml, entrada/voz-final.mp3, README.md) para ceifador12092013-beep/nascer-na-lua preservando pastas, disparar sss-1/nascer-na-lua, baixar nascer-na-lua-en-final-480p.mp4. Fazer PT e EN em sequencia (arquivos do repo mudam entre versoes). Nada postado.
+# Nascer na Lua v18 PT — pacote Buildkite
+Render só no Buildkite (pipeline sss-1/nascer-na-lua), nada postado.
+- Blend v18 (861 frames, 480x854, 24fps, texturas empacotadas): asset da Release v9 do repo ceifador12092013-beep/nascer-na-lua (arquivo nascer-na-lua-v18.blend neste pacote, ~103 MB, subir como asset da Release v9, não no repo).
+- TOTAL=861 no pipeline; render em 8 trechos + montagem.
+- Montagem: narração final PT, intro v2 transparente (intro/frame_0001..0036.png; EN sem acento), efeitos em entrada/efeitos/ (tiro 0,65s, espatifada 5,05s, pulos 5,7/7,5/9,3/11,1s + alienígenas, desabamento 25,9s, carimbo 34,8s), legendas amarelas com 1ª frase inteira.
+- Artefato final: nascer-na-lua-pt-v18-480p.mp4
