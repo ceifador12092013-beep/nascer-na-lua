@@ -10,17 +10,18 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 # (inicio, fim, texto) - tempos reais medidos no voz.mp3
 PHRASES = [
-    (0.00, 1.65, "E se você nascesse na Lua?"),
-    (1.93, 3.26, "Bem, primeiro você teria que estar lá"),
-    (3.53, 7.75, "E olha que doideira, você ia poder pular dois metros a mais e cair como se nada tivesse acontecido"),
-(8.17, 11.22, "Só que o corpo acostuma com aquilo, e aí seus ossos iam ficar fraquinhos,"),
-(11.47, 16.37, "seus músculos bem pequenos e seu coração trabalhando no modo preguiça, porque ele nunca precisou fazer força de verdade"),
-(16.75, 19.12, "Aí, com dezoito anos, você vem pra Terra todo confiante,"),
-(19.39, 20.58, "dá um passo e desaba,"),
-(20.85, 23.31, "com o corpo pesando seis vezes mais do que você estava acostumado"),
-(23.65, 24.57, "Ficar de pé, pra você,"),
-(24.83, 26.60, "ia ser tipo levantar o mundo inteiro nas costas"),
-(28.42, 30.88, "Hum... ele está indo bem"),
+    (0.00, 0.50, "E se..."),
+    (0.53, 1.84, "Bem, primeiro você teria que estar lá"),
+    (1.87, 3.03, "você nascesse na Lua?"),
+    (3.48, 7.70, "E olha que doideira, você ia poder pular dois metros a mais e cair como se nada tivesse acontecido"),
+(8.12, 11.17, "Só que o corpo acostuma com aquilo, e aí seus ossos iam ficar fraquinhos,"),
+(11.42, 16.32, "seus músculos bem pequenos e seu coração trabalhando no modo preguiça, porque ele nunca precisou fazer força de verdade"),
+(16.70, 19.07, "Aí, com dezoito anos, você vem pra Terra todo confiante,"),
+(19.34, 20.53, "dá um passo e desaba,"),
+(20.80, 23.26, "com o corpo pesando seis vezes mais do que você estava acostumado"),
+(23.60, 24.52, "Ficar de pé, pra você,"),
+(24.78, 26.55, "ia ser tipo levantar o mundo inteiro nas costas"),
+(28.37, 30.83, "Hum... ele está indo bem"),
 ]
 
 def chunks(text, n=3):
@@ -36,10 +37,10 @@ def chunks(text, n=3):
 
 filters = ["hqdn3d=5:3:7:5",
            # glitch na transicao pro cientista (Daniel, 2026-12-22)
-           "rgbashift=rh=7:bh=-7:enable='between(t,27.83,28.53)'",
-           "noise=alls=30:allf=t:enable='between(t,27.83,28.53)'",
-           "eq=saturation=2.4:enable='between(t,27.83,28.53)'",
-           "negate=enable='between(t,28.12,28.20)'"]
+           "rgbashift=rh=7:bh=-7:enable='between(t,27.78,28.48)'",
+           "noise=alls=30:allf=t:enable='between(t,27.78,28.48)'",
+           "eq=saturation=2.4:enable='between(t,27.78,28.48)'",
+           "negate=enable='between(t,28.07,28.15)'"]
 for start, end, text in PHRASES:
     cs = chunks(text)
     total_words = sum(len(c.split()) for c in cs)
@@ -56,7 +57,7 @@ for start, end, text in PHRASES:
 cmd = [
     "ffmpeg", "-y",
     "-framerate", "24", "-i", f"{BASE}/frames/frame_%04d.png",
-    "-i", f"{BASE}/entrada/voz-v8.mp3",
+    "-i", f"{BASE}/entrada/voz-v11.mp3",
     "-vf", ",".join(filters),
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", "-preset", "medium",
     "-r", "24",

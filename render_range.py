@@ -14,7 +14,7 @@ for o in sc.objects:
     groups.setdefault(gx, []).append(o)
 
 def set_for(f):
-    # v8/v9: gancho canhao 140, pulos Lua 160, raio X 60, Terra 80,
+    # v11: gancho canhao 140, pulos Lua 160, raio X 60, Terra 80,
     # cadeira 100, laboratorio 120 (tempos exibidos do voz-v8)
     t = (f - 1) / 24
     for lim, gx in [(3.47, 140), (8.17, 160), (16.75, 60), (23.65, 80),
