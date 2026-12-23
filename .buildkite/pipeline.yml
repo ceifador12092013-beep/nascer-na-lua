@@ -1,5 +1,5 @@
 steps:
-  - label: "🎬 Render trecho %n v18 PT"
+  - label: "🎬 Render trecho %n v18 EN"
     key: render
     parallelism: 8
     agents:
@@ -28,16 +28,16 @@ steps:
       ./blender-4.2.9-linux-x64/blender -b nascer-na-lua-v18.blend --python render_range.py -- $$START $$END
       ls frames | wc -l
   - wait
-  - label: "🎞️ Montar vídeo v18 PT"
+  - label: "🎞️ Montar vídeo v18 EN"
     timeout_in_minutes: 30
     agents:
       queue: "linux-small"
     artifact_paths:
-      - "nascer-na-lua-pt-v18-480p.mp4"
+      - "nascer-na-lua-en-v18-480p.mp4"
     command: |
       set -e
       buildkite-agent artifact download "frames/*.png" .
       ls frames | wc -l
       command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core)
       python3 montar_video.py
-      ls -lh nascer-na-lua-pt-v18-480p.mp4
+      ls -lh nascer-na-lua-en-v18-480p.mp4
