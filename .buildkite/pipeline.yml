@@ -21,7 +21,7 @@ steps:
       START=$$(( IDX * PER + 1 ))
       END=$$(( START + PER - 1 ))
       if [ $$END -gt $$TOTAL ]; then END=$$TOTAL; fi
-      curl -fsSL -o nascer-na-lua.blend https://github.com/ceifador12092013-beep/nascer-na-lua/releases/download/v6/nascer-na-lua.blend
+      curl -fsSL -o nascer-na-lua.blend https://github.com/ceifador12092013-beep/nascer-na-lua/releases/download/v8/nascer-na-lua.blend
       mkdir -p frames "$$HOME/workspace/ps1-lowpoly/nascer-na-lua"
       ln -sfn "$$PWD/frames" "$$HOME/workspace/ps1-lowpoly/nascer-na-lua/frames"
       echo "Trecho $$START-$$END (job $$IDX de $$JOBS)"
