@@ -1,0 +1,18 @@
+name: baixar
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+      nome:
+        required: true
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar artefato
+        run: curl -fL "${{ inputs.url }}" -o "${{ inputs.nome }}" && ls -l "${{ inputs.nome }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.nome }}
+          path: ${{ inputs.nome }}
