@@ -10,18 +10,17 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 # (inicio, fim, texto) - tempos reais medidos no voz.mp3
 PHRASES = [
-    (0.00, 0.50, "E se..."),
-    (0.53, 1.84, "Bem, primeiro você teria que estar lá"),
-    (1.87, 3.03, "você nascesse na Lua?"),
-    (3.48, 7.70, "E olha que doideira, você ia poder pular dois metros a mais e cair como se nada tivesse acontecido"),
-(8.12, 11.17, "Só que o corpo acostuma com aquilo, e aí seus ossos iam ficar fraquinhos,"),
-(11.42, 16.32, "seus músculos bem pequenos e seu coração trabalhando no modo preguiça, porque ele nunca precisou fazer força de verdade"),
-(16.70, 19.07, "Aí, com dezoito anos, você vem pra Terra todo confiante,"),
-(19.34, 20.53, "dá um passo e desaba,"),
-(20.80, 23.26, "com o corpo pesando seis vezes mais do que você estava acostumado"),
-(23.60, 24.52, "Ficar de pé, pra você,"),
-(24.78, 26.55, "ia ser tipo levantar o mundo inteiro nas costas"),
-(28.37, 30.83, "Hum... ele está indo bem"),
+    (0.00, 2.59, "E se você nascesse na Lua?"),
+    (3.05, 5.24, "Bem, primeiro você teria que estar lá"),
+    (5.72, 12.37, "E olha que doideira, você ia poder pular dois metros a mais e cair como se nada tivesse acontecido"),
+    (12.84, 15.89, "Só que o corpo acostuma com aquilo, e aí seus ossos iam ficar fraquinhos,"),
+    (16.14, 21.04, "seus músculos bem pequenos e seu coração trabalhando no modo preguiça, porque ele nunca precisou fazer força de verdade"),
+    (21.42, 23.79, "Aí, com dezoito anos, você vem pra Terra todo confiante,"),
+    (24.06, 25.25, "dá um passo e desaba,"),
+    (25.52, 27.98, "com o corpo pesando seis vezes mais do que você estava acostumado"),
+    (28.32, 29.24, "Ficar de pé, pra você,"),
+    (29.50, 31.27, "ia ser tipo levantar o mundo inteiro nas costas"),
+    (33.09, 35.55, "Hum... ele está indo bem"),
 ]
 
 def chunks(text, n=3):
@@ -35,12 +34,9 @@ def chunks(text, n=3):
         i += take
     return out
 
-filters = ["hqdn3d=5:3:7:5",
-           # glitch na transicao pro cientista (Daniel, 2026-12-22)
-           "rgbashift=rh=7:bh=-7:enable='between(t,27.78,28.48)'",
-           "noise=alls=30:allf=t:enable='between(t,27.78,28.48)'",
-           "eq=saturation=2.4:enable='between(t,27.78,28.48)'",
-           "negate=enable='between(t,28.07,28.15)'"]
+# Sem glitch na transicao pro cientista (Daniel pediu tirar em 2026-12-23):
+# corte limpo da cadeira/fundo roxo pro laboratorio.
+filters = ["hqdn3d=5:3:7:5"]
 for start, end, text in PHRASES:
     cs = chunks(text)
     total_words = sum(len(c.split()) for c in cs)
@@ -57,7 +53,7 @@ for start, end, text in PHRASES:
 cmd = [
     "ffmpeg", "-y",
     "-framerate", "24", "-i", f"{BASE}/frames/frame_%04d.png",
-    "-i", f"{BASE}/entrada/voz-v11.mp3",
+    "-i", f"{BASE}/entrada/voz-v13.mp3",
     "-vf", ",".join(filters),
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", "-preset", "medium",
     "-r", "24",
