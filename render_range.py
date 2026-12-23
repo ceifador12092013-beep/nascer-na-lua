@@ -14,9 +14,11 @@ for o in sc.objects:
     groups.setdefault(gx, []).append(o)
 
 def set_for(f):
+    # v8/v9: gancho canhao 140, pulos Lua 160, raio X 60, Terra 80,
+    # cadeira 100, laboratorio 120 (tempos exibidos do voz-v8)
     t = (f - 1) / 24
-    for lim, gx in [(3.47, 0), (10.19, 20), (14.89, 40), (23.47, 60),
-                    (30.37, 80), (35.14, 100)]:
+    for lim, gx in [(3.47, 140), (8.17, 160), (16.75, 60), (23.65, 80),
+                    (28.42, 100)]:
         if t < lim:
             return gx
     return 120
@@ -37,9 +39,10 @@ for f in range(start, end + 1):
     sc.frame_set(f)  # reaplica hide_render chaveado dos props
     for g, objs in groups.items():
         for o in objs:
-            if g != gx:
-                o.hide_render = True
-            elif o.name not in ANIM_HIDE:
+            # visible_camera: hide_render de alguns objetos (domos de ceu)
+            # e animado e o render reaplica a animacao, desfazendo o hide
+            o.visible_camera = (g == gx)
+            if g == gx and o.name not in ANIM_HIDE:
                 o.hide_render = False
     sc.render.filepath = path
     bpy.ops.render.render(write_still=True)
