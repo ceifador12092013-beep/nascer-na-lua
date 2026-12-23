@@ -14,14 +14,14 @@ steps:
         curl -fsSL -o blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
         tar -xf blender.tar.xz
       fi
-      TOTAL=747
+      TOTAL=861
       JOBS=$$BUILDKITE_PARALLEL_JOB_COUNT
       IDX=$$BUILDKITE_PARALLEL_JOB
       PER=$$(( (TOTAL + JOBS - 1) / JOBS ))
       START=$$(( IDX * PER + 1 ))
       END=$$(( START + PER - 1 ))
       if [ $$END -gt $$TOTAL ]; then END=$$TOTAL; fi
-      curl -fsSL -o nascer-na-lua.blend https://github.com/ceifador12092013-beep/nascer-na-lua/releases/download/v3/nascer-na-lua.blend
+      curl -fsSL -o nascer-na-lua.blend https://github.com/ceifador12092013-beep/nascer-na-lua/releases/download/v4/nascer-na-lua.blend
       mkdir -p frames "$$HOME/workspace/ps1-lowpoly/nascer-na-lua"
       ln -sfn "$$PWD/frames" "$$HOME/workspace/ps1-lowpoly/nascer-na-lua/frames"
       echo "Trecho $$START-$$END (job $$IDX de $$JOBS)"
@@ -38,10 +38,10 @@ steps:
       set -e
       buildkite-agent artifact download "frames/*.png" .
       ls frames | wc -l
-      if ! command -v ffmpeg >/dev/null || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core; fi
+      command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core)
       mkdir -p "$$HOME/workspace/ps1-lowpoly/nascer-na-lua" "$$HOME/workspace/your_files"
       ln -sfn "$$PWD/frames" "$$HOME/workspace/ps1-lowpoly/nascer-na-lua/frames"
       ln -sfn "$$PWD/entrada" "$$HOME/workspace/ps1-lowpoly/nascer-na-lua/entrada"
       python3 montar_video.py
-      cp "$$HOME/workspace/your_files/nascer-na-lua-480p.mp4" .
+      cp "$$HOME/workspace/your_files/nascer-na-lua-480p.mp4" nascer-na-lua-480p.mp4
       ls -lh nascer-na-lua-480p.mp4
